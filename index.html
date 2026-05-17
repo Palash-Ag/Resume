@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palash Agrawal - Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif); color: var(--color-text-primary); background: var(--color-background-tertiary); line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header / Hero */
+        header { background: linear-gradient(135deg, #185FA5 0%, #0C447C 100%); color: white; padding: 4rem 0; margin-bottom: 3rem; }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 600; }
+        header .subtitle { font-size: 1.25rem; opacity: 0.9; margin-bottom: 1.5rem; }
+        header .contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.95rem; }
+        header .contact-links a { color: white; text-decoration: none; border-bottom: 2px solid transparent; transition: 0.3s; }
+        header .contact-links a:hover { border-bottom-color: white; }
+        
+        /* Section Styles */
+        section { margin-bottom: 3rem; }
+        h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--color-text-primary); padding-bottom: 0.75rem; border-bottom: 2px solid var(--color-border-secondary); }
+        h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--color-text-primary); }
+        
+        /* Summary Card */
+        .summary-box { background: var(--color-background-primary); padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+        .summary-box p { font-size: 0.95rem; line-height: 1.7; color: var(--color-text-secondary); }
+        
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .skill-card { background: var(--color-background-primary); padding: 1.1rem; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); }
+        .skill-card h4 { font-size: 0.95rem; color: var(--color-text-primary); font-weight: 500; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+        .skill-card .tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .skill-card .tech-tag { background: var(--color-background-secondary); color: var(--color-text-primary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; }
+
+        /* Bold featured skill cards */
+        .skill-card.card-backend { background: #0C447C; border: none; }
+        .skill-card.card-backend h4 { color: #B5D4F4; font-size: 1rem; letter-spacing: 0.02em; }
+        .skill-card.card-backend .tech-tag { background: #185FA5; color: #E6F1FB; font-weight: 500; border: 0.5px solid #378ADD; }
+		
+		.skill-card.card-frontend { background: #71260E; border: none; }
+        .skill-card.card-frontend h4 { color: #F5C4B3; font-size: 1rem; letter-spacing: 0.02em; }
+        .skill-card.card-frontend .tech-tag { background: #993C1D; color: #FAECE7; font-weight: 500; border: 0.5px solid #D85A30; }
+
+        .skill-card.card-db { background: #085041; border: none; }
+        .skill-card.card-db h4 { color: #9FE1CB; font-size: 1rem; letter-spacing: 0.02em; }
+        .skill-card.card-db .tech-tag { background: #0F6E56; color: #E1F5EE; font-weight: 500; border: 0.5px solid #1D9E75; }
+
+        .skill-card.card-cloud { background: #3C3489; border: none; }
+        .skill-card.card-cloud h4 { color: #CECBF6; font-size: 1rem; letter-spacing: 0.02em; }
+        .skill-card.card-cloud .tech-tag { background: #534AB7; color: #EEEDFE; font-weight: 500; border: 0.5px solid #7F77DD; }
+
+        .skill-card.card-testing { background: #71260E; border: none; }
+        .skill-card.card-testing h4 { color: #F5C4B3; font-size: 1rem; letter-spacing: 0.02em; }
+        .skill-card.card-testing .tech-tag { background: #993C1D; color: #FAECE7; font-weight: 500; border: 0.5px solid #D85A30; }
+        
+        /* Experience Cards */
+        .experience-card { background: var(--color-background-primary); padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+        .exp-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 1rem; }
+        .exp-header h3 { margin: 0; font-size: 1.1rem; }
+        .exp-location { color: var(--color-text-secondary); font-size: 0.9rem; }
+        .exp-dates { background: var(--color-background-secondary); color: var(--color-text-secondary); padding: 0.25rem 0.75rem; border-radius: var(--border-radius-md); font-size: 0.85rem; white-space: nowrap; }
+        .exp-role { color: var(--color-text-primary); font-weight: 500; margin-bottom: 1rem; }
+        .exp-role .company { color: #185FA5; }
+        .project-list { margin-left: 1rem; }
+        .project-item { margin-bottom: 1rem; }
+        .project-item strong { color: var(--color-text-primary); }
+        .project-item p { color: var(--color-text-secondary); font-size: 0.9rem; margin-top: 0.25rem; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+        .tech-badge { background: #E6F1FB; color: #185FA5; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem; }
+        
+        /* Certification */
+        .cert-card { background: linear-gradient(135deg, #E6F1FB 0%, #F1EFE8 100%); padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); }
+        .cert-card .cert-badge { display: inline-block; background: #185FA5; color: white; padding: 0.5rem 1rem; border-radius: var(--border-radius-md); font-weight: 500; margin-bottom: 0.75rem; }
+        
+        /* Education */
+        .edu-card { background: var(--color-background-primary); padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); }
+        .edu-card h3 { margin-top: 0; }
+        .edu-details { color: var(--color-text-secondary); font-size: 0.95rem; margin: 0.5rem 0; }
+        
+        /* Footer */
+        footer { background: var(--color-background-secondary); padding: 2rem 0; text-align: center; color: var(--color-text-secondary); margin-top: 3rem; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            header .subtitle { font-size: 1rem; }
+            .skills-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .exp-header { flex-direction: column; }
+            .exp-dates { width: fit-content; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Palash Agrawal</h1>
+            <p class="subtitle">Full Stack Developer • ASP.NET Core • React • Azure Cloud</p>
+            <div class="contact-links">
+			    <a href="tel:+918269171278">📞 +91 8269171278</a>
+                <a href="mailto:palashagrawal612@gmail.com">📧 Email</a>
+                <a href="https://www.linkedin.com/in/palash-agrawal-fullstack-developer/">🔗 LinkedIn</a>
+                <a href="https://github.com/Palash-Ag">💻 GitHub</a>
+                <a href="https://leetcode.com/u/Palash_2166/">📊 LeetCode</a>
+				<a href="https://www.hackerrank.com/profile/palashagrawal612">📊 HackerRank</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Professional Summary -->
+        <section>
+            <h2>About</h2>
+            <div class="summary-box">
+                <p>Full Stack Developer with 6+ years of experience building highly scalable, enterprise-grade web applications in regulated financial and consulting environments. Proven expertise in ASP.NET Core, React, and Azure Cloud across complete SDLC. Microsoft Certified Azure Developer with a strong track record of delivering compliance systems, configurable no-code workflows, and HR platforms.</p>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card card-backend">
+                    <h4>🔧 Backend</h4>
+                    <div class="tech">
+                        <span class="tech-tag">ASP.NET Core</span>
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">Entity Framework</span>
+                        <span class="tech-tag">Microservices</span>
+                        <span class="tech-tag">REST API/RESTFull Api</span>
+                        <span class="tech-tag">RabbitMQ</span>
+						<span class="tech-tag">Redis Cache</span>
+						<span class="tech-tag">JWT/OAuth</span>
+						<span class="tech-tag">LINQ</span>
+                    </div>
+                </div>
+                <div class="skill-card card-frontend">
+                    <h4>⚛️ Frontend</h4>
+                    <div class="tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Redux</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5/CSS3</span>
+                    </div>
+                </div>
+                <div class="skill-card card-cloud">
+                    <h4>☁️ Cloud & DevOps</h4>
+                    <div class="tech">
+                        <span class="tech-tag">Azure</span>
+						<span class="tech-tag">Azure App Services</span>
+						<span class="tech-tag">Azure Functions</span>
+						<span class="tech-tag">Key Vault</span>
+						<span class="tech-tag">Azure Event Hub</span>
+						<span class="tech-tag">Azure Service Bus</span>
+						<span class="tech-tag">BlobStorage</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Azure DevOps</span>
+                        <span class="tech-tag">GitHub Actions</span>
+                        <span class="tech-tag">IaC</span>
+                    </div>
+                </div>
+                <div class="skill-card card-db">
+                    <h4>🗄️ Database</h4>
+                    <div class="tech">
+                        <span class="tech-tag">SQL Server</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Database Design</span>
+                    </div>
+                </div>
+                <div class="skill-card card-testing">
+                    <h4>🧪 Testing</h4>
+                    <div class="tech">
+                        <span class="tech-tag">xUnit/nUnit</span>
+                        <span class="tech-tag">Moq</span>
+                        <span class="tech-tag">CI/CD</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>🛠️ Tools</h4>
+                    <div class="tech">
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">Jira</span>
+                        <span class="tech-tag">Postman</span>
+                        <span class="tech-tag">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section>
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <h3>Full Stack Developer</h3>
+                        <p class="exp-location"><span class="company">Crédit Agricole CIB</span> • Mumbai</p>
+                    </div>
+                    <span class="exp-dates">Apr 2025 – Present</span>
+                </div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <strong>🔍 KYTI — Compliance & Trade Surveillance</strong>
+                        <p>Built rule-based distributed monitoring detecting suspicious patterns (circular trading, wash sales, front-running) with real-time flagging and audit-ready compliance reports.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>👥 HIRE — HR Operations Platform</strong>
+                        <p>Engineered configurable state-machine workflows for multi-stage onboarding/offboarding; reduced manual handoffs by automating routing across business units.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>🚨 ALMA — Anomaly Detection</strong>
+                        <p>Designed monitoring system for unauthorized/abnormal login events; integrated with SQL Server for compliance audit trails.</p>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">ASP.NET Core</span>
+                        <span class="tech-badge">SQL Server</span>
+                        <span class="tech-badge">Azure DevOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <h3>Full Stack Developer</h3>
+                        <p class="exp-location"><span class="company">Crédit Agricole CIB</span> • Singapore</p>
+                    </div>
+                    <span class="exp-dates">Dec 2022 – Apr 2025</span>
+                </div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <strong>📋 eDeck — Centralised Workflow Management</strong>
+                        <p>Architected org-wide declaration platform with automated routing & approvals, reducing manual processing by ~40%.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>👤 Hyperion — HR System</strong>
+                        <p>Built end-to-end HR lifecycle management covering onboarding, role transitions, and offboarding globally.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>⚙️ Lemur — No-Code Workflow Engine</strong>
+                        <p>Designed configurable workflow builder enabling non-technical users to define states, routing rules, and role-based logic.</p>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">Redux</span>
+                        <span class="tech-badge">TypeScript</span>
+                        <span class="tech-badge">ASP.NET Core</span>
+                        <span class="tech-badge">Azure</span>
+                        <span class="tech-badge">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <h3>Full Stack Developer</h3>
+                        <p class="exp-location"><span class="company">Deloitte India</span> • Hyderabad</p>
+                    </div>
+                    <span class="exp-dates">Apr 2019 – Dec 2022</span>
+                </div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <strong>⚖️ DCCS — Conflict Checking System</strong>
+                        <p>Built enterprise-scale distributed tool detecting engagement conflicts before client onboarding; deployed nationally for thousands of professionals.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>📄 Contract Maker</strong>
+                        <p>Developed dynamic contract template platform enabling legal teams to self-serve, reducing turnaround from days to hours.</p>
+                    </div>
+                    <div class="project-item">
+                        <strong>🚀 HackExchange</strong>
+                        <p>Created internal hackathon platform adopted across multiple Deloitte offices for organization-wide innovation events.</p>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">ASP.NET Core</span>
+                        <span class="tech-badge">SQL Server</span>
+                        <span class="tech-badge">Azure</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+            <h2>Certifications & Credentials</h2>
+            <div class="cert-card">
+                <span class="cert-badge">Microsoft Certified</span>
+                <h3>AZ-204: Developing Solutions for Microsoft Azure</h3>
+                <p style="color: var(--color-text-secondary); margin: 0.5rem 0;">Official Microsoft Certification for Azure cloud development and deployment expertise.</p>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section>
+            <h2>Education</h2>
+            <div class="edu-card">
+                <h3>B.E. Information Technology</h3>
+                <p class="edu-details"><strong>SGSITS, Indore</strong> — Premier Government Institute</p>
+                <p class="edu-details">2015 – 2019</p>
+                <p class="edu-details">📌 Capstone: IoT-based face recognition system</p>
+                <p class="edu-details">📊 JEE Advanced 2015: AIR < 15,000 | JEE Mains 2015: AIR < 35,000</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Palash Agrawal. Based in Mumbai & Singapore.</p>
+    </footer>
+</body>
+</html>
